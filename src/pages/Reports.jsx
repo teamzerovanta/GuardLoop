@@ -1,5 +1,5 @@
 ﻿import React, { useState } from 'react';
-import { FileText, Download, CheckCircle2 } from 'lucide-react';
+import { FileText, Download, CheckCircle2, Printer } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import StatusBadge from '../components/StatusBadge';
 import {
@@ -16,8 +16,56 @@ const Reports = () => {
   const [exportNotice, setExportNotice] = useState(false);
 
   const activeReport = assessments.find((a) => a.id === selectedId) || assessments[0];
+  const modeLabel = executionMode === 'SANDBOX' ? 'Sandbox Mode' : 'Authorized Engagement';
 
-  const handleSimulatedDownload = () => {
+  const handleRealDownload = () => {
+    const markdownContent = [
+      `# GuardLoop — Vulnerability Assessment Report`,
+      `**Report ID:** ${activeReport.id}  `,
+      `**Assessment:** ${activeReport.name}  `,
+      `**Date:** ${activeReport.date}  `,
+      `**Execution Mode:** ${modeLabel}  `,
+      ``,
+      `## 1. Executive Summary`,
+      `Target \`${activeReport.target}\` was evaluated across **${activeReport.oodaCycles}** OODA cycles under non-destructive execution constraints, identifying **${vulnerabilityFindings.length}** findings (2 Critical, 1 High, 1 Medium, 1 Low).`,
+      ``,
+      `## 2. Scope & Isolation`,
+      `- **Target:** ${activeReport.target}`,
+      `- **Methodology:** ${activeReport.type}`,
+      `- **Network Boundary:** Docker isolated bridge (\`rta_isolated_net\`)`,
+      ``,
+      `## 3. OODA Timeline`,
+      ...oodaCyclesData.map(
+        (c) => `- **Cycle #${c.cycle} (${c.phase}):** \`${c.proposedAction}\` — ${c.observation}`
+      ),
+      ``,
+      `## 4. Findings & Remediation`,
+      ...vulnerabilityFindings.map(
+        (f) =>
+          `### ${f.id}: ${f.title} [${f.severity} — CVSS ${f.cvss}]\n- **Evidence:** ${f.evidence}\n- **Remediation:** ${f.remediation}`
+      ),
+      ``,
+      `## 5. MITRE ATT&CK Mapping`,
+      ...mitreMatrixMapping.map(
+        (m) => `- **${m.techniqueId}** — ${m.techniqueName} (${m.findingRef})`
+      ),
+      ``,
+      `## 6. CVE Correlation`,
+      ...plannedCveRecords.map(
+        (c) => `- **${c.cveId}** (${c.component}) — ${c.patchStatus}`
+      ),
+    ].join('\n');
+
+    const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${activeReport.id}-GuardLoop-Report.md`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
     setExportNotice(true);
     setTimeout(() => setExportNotice(false), 3500);
   };
@@ -41,8 +89,11 @@ const Reports = () => {
                 </option>
               ))}
             </select>
-            <button type="button" className="btn btn-primary btn-sm" onClick={handleSimulatedDownload}>
-              <Download size={14} /> Export Report
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => window.print()}>
+              <Printer size={14} /> Save PDF
+            </button>
+            <button type="button" className="btn btn-primary btn-sm" onClick={handleRealDownload}>
+              <Download size={14} /> Export .MD
             </button>
           </div>
         }
@@ -51,7 +102,7 @@ const Reports = () => {
       {exportNotice && (
         <div className="alert-box alert-success">
           <CheckCircle2 size={16} />
-          <span>Exported report package for <code>{activeReport.id}</code>.</span>
+          <span>Downloaded <code>{activeReport.id}-GuardLoop-Report.md</code> to your device.</span>
         </div>
       )}
 
@@ -61,8 +112,7 @@ const Reports = () => {
             <span className="module-code">{activeReport.id}</span>
             <h2>{activeReport.name}</h2>
             <p className="panel-subtitle">
-              Date: {activeReport.date} | Mode:{' '}
-              {executionMode === 'SANDBOX' ? 'Sandbox Mode' : 'Authorized Engagement'}
+              Date: {activeReport.date} | Mode: {modeLabel}
             </p>
           </div>
           <FileText size={26} className="text-cyan" />
