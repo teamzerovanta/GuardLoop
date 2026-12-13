@@ -16,7 +16,7 @@ import Settings from './pages/Settings';
 function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/GuardLoop">
         <div className="app-shell">
           <Sidebar />
           <div className="main-wrapper">
@@ -43,3 +43,4 @@ function App() {
 }
 
 export default App;
+
