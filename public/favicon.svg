@@ -1,0 +1,53 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="glShield" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="glLoop" x1="20" y1="35" x2="44" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Shield -->
+  <path
+    d="M32 3L55 11.8V30.5C55 44.8 45.1 56.5 32 61C18.9 56.5 9 44.8 9 30.5V11.8L32 3Z"
+    fill="#f8fafc"
+    stroke="url(#glShield)"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Shield Hairline -->
+  <path
+    d="M32 9L49.2 15.6V30.2C49.2 41.2 41.6 50.3 32 54C22.4 50.3 14.8 41.2 14.8 30.2V15.6L32 9Z"
+    stroke="#10b981"
+    stroke-opacity="0.4"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Compact AI Brain Node Cluster (Centered with clear inner margin) -->
+  <circle cx="27.8" cy="24.2" r="3.6" fill="#10b981" />
+  <circle cx="36.2" cy="24.2" r="3.6" fill="#059669" />
+  <circle cx="32" cy="21" r="3.9" fill="#34d399" />
+  <circle cx="29.3" cy="27.8" r="3.1" fill="#047857" />
+  <circle cx="34.7" cy="27.8" r="3.1" fill="#10b981" />
+  <path
+    d="M29.6 21.6C31 20.6 33 20.6 34.4 21.6M26.9 24.6C27.9 23.6 29.2 23.6 30.2 24.4M33.8 24.4C34.8 23.6 36.1 23.6 37.1 24.6"
+    stroke="#ffffff"
+    stroke-width="1.15"
+    stroke-linecap="round"
+  />
+
+  <!-- Compact OODA Infinity Loop (Well inside inner shield line, zero overlap) -->
+  <path
+    d="M25.2 35.2C21.8 35.2 19.6 37.3 19.6 39.9C19.6 42.5 21.8 44.6 25.2 44.6C29.3 44.6 34.7 35.2 38.8 35.2C42.2 35.2 44.4 37.3 44.4 39.9C44.4 42.5 42.2 44.6 38.8 44.6C34.7 44.6 29.3 35.2 25.2 35.2Z"
+    stroke="url(#glLoop)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
